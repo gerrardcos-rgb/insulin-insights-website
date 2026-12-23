@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
       <h2 class="mb-3 text-lg">Clinics</h2>
       <ul class="space-y-3">
         {LOCATIONS.map(l => (
-          <li><b>{l.suburb}</b>, {l.availability}<br />{l.name}<br />{l.address}</li>
+          <li><b>{l.suburb}</b>{l.note ? ` (${l.note})` : ''}, {l.availability}<br />{l.name}<br />{l.address}</li>
         ))}
         <li><b>Telehealth</b>, Australia-wide</li>
       </ul>

@@ -82,24 +82,39 @@ const medBusiness = {
     },
     {
       '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Wednesday',
+      opens: '09:00',
+      closes: '17:00',
+      description: 'Clayton clinic — Monash Obstetrics (pregnancy only, one Wednesday per fortnight)',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Thursday',
+      opens: '09:00',
+      closes: '17:00',
+      description: 'Monash House Clayton (alternate Thursday mornings) & Keysborough SuperClinic (Thursday afternoons, weekly)',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
       dayOfWeek: 'Saturday',
       opens: '09:00',
       closes: '13:00',
-      description: 'Keysborough Superclinic — bi-monthly Saturdays',
+      description: 'Clayton clinic — Monash House (alternate Saturdays)',
     },
   ],
   location: LOCATIONS.map(l => ({
     '@type': 'Place',
-    name: l.name,
+    name: l.note ? `${l.name} (${l.note})` : l.name,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: l.address.split(',')[0].trim(),
+      streetAddress: l.address.replace(/,\s*[^,]+VIC\s+\d+$/, '').trim(),
       addressLocality: l.suburb,
       addressRegion: 'VIC',
       postalCode: l.postcode,
       addressCountry: 'AU',
     },
     telephone: l.phone,
+    email: l.email,
     geo: { '@type': 'GeoCoordinates', latitude: l.geo.lat, longitude: l.geo.lng },
   })),
   hasOfferCatalog: {
@@ -174,11 +189,17 @@ const website = {
             <li class="row grid gap-x-6 gap-y-2 sm:grid-cols-[1fr,1.5fr]">
               <div>
                 <h3 class="text-2xl">{l.suburb}</h3>
+                {l.note && (
+                  <p class="mt-1 inline-block rounded-full border-2 border-ink bg-blush px-2.5 py-0.5 text-xs font-bold">{l.note}</p>
+                )}
                 <p class="mt-1 font-bold text-link">{l.availability}</p>
               </div>
               <div>
-                <p>{l.name}<br />{l.address}</p>
-                <p><a class="font-bold" href={`tel:${l.phone.replace(/\s/g,'')}`}>{l.phone}</a></p>
+                <p><b>{l.name}</b><br />{l.address}</p>
+                <p class="mt-1">
+                  {l.bookingLabel}: <a class="font-bold" href={`tel:${l.phone.replace(/\s/g,'')}`}>{l.phone}</a>
+                </p>
+                <p><a class="break-words" href={`mailto:${l.email}`}>{l.email}</a></p>
               </div>
             </li>
           ))}

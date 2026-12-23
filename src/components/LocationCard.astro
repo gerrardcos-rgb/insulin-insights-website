@@ -4,12 +4,21 @@ interface Props { location: Location; }
 const { location } = Astro.props;
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.mapsQuery)}`;
 ---
-<article class="panel overflow-hidden">
+<article class="panel flex flex-col justify-between overflow-hidden">
   <div class="p-6 md:p-8">
-    <h2 class="text-3xl">{location.suburb}</h2>
+    <div class="flex flex-wrap items-center gap-2.5">
+      <h2 class="text-3xl">{location.suburb}</h2>
+      {location.note && (
+        <span class="rounded-full border-2 border-ink bg-blush px-3 py-0.5 text-sm font-bold">{location.note}</span>
+      )}
+    </div>
     <p class="mt-1 font-bold text-link">{location.availability}</p>
-    <p class="mt-4">{location.name}<br />{location.address}</p>
-    <p class="mt-3">Clinic phone <a class="font-bold" href={`tel:${location.phone.replace(/\s/g,'')}`}>{location.phone}</a></p>
+    <p class="mt-4"><b>{location.name}</b><br />{location.address}</p>
+    <p class="mt-3">
+      {location.bookingLabel}:
+      <a class="font-bold" href={`tel:${location.phone.replace(/\s/g,'')}`}>{location.phone}</a><br />
+      <a class="break-words" href={`mailto:${location.email}`}>{location.email}</a>
+    </p>
     <p class="mt-3"><a href={mapsHref} target="_blank" rel="noopener">Open in Google Maps</a></p>
   </div>
   <iframe

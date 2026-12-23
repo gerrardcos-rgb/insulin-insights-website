@@ -6,22 +6,24 @@ import FeeTable from '@/components/FeeTable.astro';
 import CTAStrip from '@/components/CTAStrip.astro';
 import { LOCATIONS } from '@/data/locations';
 import { SITE } from '@/data/site';
+import { FEES } from '@/data/fees';
 
-const localBusinessSchema = LOCATIONS.map((l, i) => ({
+const localBusinessSchema = LOCATIONS.map((l) => ({
   '@context': 'https://schema.org',
   '@type': 'MedicalClinic',
   '@id': `${SITE.url}/locations#${l.id}`,
-  name: l.name,
-  description: `Diabetes education clinic in ${l.suburb}, Melbourne. Sharon Chand, Credentialled Diabetes Nurse Educator (CDE #${SITE.cdeNumber}).`,
+  name: l.note ? `${l.name} (${l.note})` : l.name,
+  description: `Diabetes education clinic in ${l.suburb}, Melbourne${l.note ? ` (${l.note})` : ''}. Sharon Chand, Credentialled Diabetes Nurse Educator (CDE #${SITE.cdeNumber}).`,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: l.address.split(',')[0].trim(),
+    streetAddress: l.address.replace(/,\s*[^,]+VIC\s+\d+$/, '').trim(),
     addressLocality: l.suburb,
     addressRegion: 'VIC',
     postalCode: l.postcode,
     addressCountry: 'AU',
   },
   telephone: l.phone,
+  email: l.email,
   geo: { '@type': 'GeoCoordinates', latitude: l.geo.lat, longitude: l.geo.lng },
   url: `${SITE.url}/locations`,
   parentOrganization: { '@id': `${SITE.url}/#business` },
@@ -37,14 +39,14 @@ const breadcrumb = {
 };
 ---
 <Base
-  title="Diabetes Educator Clinics — Mordialloc & Keysborough Melbourne | Fees"
-  description="Sharon Chand consults at Beachside Exercise Physiology, Mordialloc (Mondays) and Keysborough Superclinic (Saturdays). Fees from $90. Medicare rebates available. Telehealth Australia-wide."
+  title="Diabetes Educator Clinics — Mordialloc, Keysborough & Clayton Melbourne | Fees"
+  description={`Sharon Chand consults in Mordialloc, Keysborough and Clayton (Monash House and Monash Obstetrics — pregnancy only). Fees from $${FEES.review.amount}. Medicare rebates available. Telehealth Australia-wide.`}
   jsonLd={[...localBusinessSchema, breadcrumb]}
 >
   <PageHead title="Clinic locations and fees">
     <p>
-      Sharon consults as a diabetes educator across two Melbourne south-east clinics, Mordialloc and
-      Keysborough, with telehealth across Australia. View the full range of
+      Sharon consults as a diabetes educator across four Melbourne south-east clinics in Mordialloc,
+      Keysborough and Clayton, with telehealth across Australia. View the full range of
       <a href="/services">diabetes education services</a> or
       <a href={SITE.phoneHref}>call {SITE.phone} to book</a>.
     </p>

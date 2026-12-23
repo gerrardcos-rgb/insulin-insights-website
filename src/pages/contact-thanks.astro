@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import PageHead from '@/components/PageHead.astro';
+import AnimatedLogo from '@/components/AnimatedLogo.astro';
 import { SITE } from '@/data/site';
 ---
 <Base
@@ -8,15 +8,25 @@ import { SITE } from '@/data/site';
   description="Thanks for contacting Insulin Insights."
   noindex
 >
-  <PageHead title="Thanks, your message has been sent">
-    <p>
-      Sharon will reply within two business days. If you need to book or it's time-sensitive,
-      please call <a href={SITE.phoneHref}>{SITE.phone}</a>. For urgent medical concerns contact
-      your GP or call 000.
-    </p>
-    <div class="flex flex-wrap gap-3.5 pt-4 text-lg">
-      <a href="/" class="btn-primary">Back to home</a>
-      <a href="/services" class="btn-ghost">Explore services</a>
+  <section class="bg-sky pb-14 pt-10 md:pb-[72px] md:pt-14">
+    <div class="container-page grid items-center gap-10 lg:grid-cols-[1.35fr,auto] lg:gap-16">
+      <div>
+        <h1 class="h1 max-w-4xl">Thanks, your message has been sent</h1>
+        <div class="mt-5 max-w-prose space-y-3 text-lg md:text-xl md:leading-relaxed">
+          <p>
+            Sharon will reply within two business days. If you need to book or it's time-sensitive,
+            please call <a href={SITE.phoneHref}>{SITE.phone}</a>. For urgent medical concerns contact
+            your GP or call 000.
+          </p>
+          <div class="flex flex-wrap gap-3.5 pt-4 text-lg">
+            <a href="/" class="btn-primary">Back to home</a>
+            <a href="/services" class="btn-ghost">Explore services</a>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-center lg:justify-end">
+        <AnimatedLogo alt="Animated Insulin Insights logo" class="h-44 w-44 md:h-52 md:w-52" />
+      </div>
     </div>
-  </PageHead>
+  </section>
 </Base>

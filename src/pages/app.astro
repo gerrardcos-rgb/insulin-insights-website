@@ -1,20 +1,30 @@
 ---
 import Base from '@/layouts/Base.astro';
-import PageHead from '@/components/PageHead.astro';
+import AnimatedLogo from '@/components/AnimatedLogo.astro';
 import CTAStrip from '@/components/CTAStrip.astro';
 import { beadStyle } from '@/data/beads';
 ---
 <Base title="Mobile App" description="The Insulin Insights app — track glucose, learn, and book appointments. Launching soon on iOS and Android.">
-  <PageHead title="Diabetes care that travels with you">
-    <p>
-      The Insulin Insights app brings tracking, education, and appointments together in one
-      trustworthy place. Launching on iOS and Android soon.
-    </p>
-    <p class="flex flex-wrap gap-x-8 gap-y-1 pt-2 font-bold">
-      <span>App Store: coming soon</span>
-      <span>Google Play: coming soon</span>
-    </p>
-  </PageHead>
+  <section class="bg-sky pb-14 pt-10 md:pb-[72px] md:pt-14">
+    <div class="container-page grid items-center gap-10 lg:grid-cols-[1.35fr,auto] lg:gap-16">
+      <div>
+        <h1 class="h1 max-w-4xl">Diabetes care that travels with you</h1>
+        <div class="mt-5 max-w-prose space-y-3 text-lg md:text-xl md:leading-relaxed">
+          <p>
+            The Insulin Insights app brings tracking, education, and appointments together in one
+            trustworthy place. Launching on iOS and Android soon.
+          </p>
+          <p class="flex flex-wrap gap-x-8 gap-y-1 pt-2 font-bold">
+            <span>App Store: coming soon</span>
+            <span>Google Play: coming soon</span>
+          </p>
+        </div>
+      </div>
+      <div class="flex justify-center lg:justify-end">
+        <AnimatedLogo alt="Animated Insulin Insights logo" class="h-44 w-44 md:h-56 md:w-56" />
+      </div>
+    </div>
+  </section>
 
   <section class="band">
     <div class="container-page grid gap-10 md:grid-cols-3">

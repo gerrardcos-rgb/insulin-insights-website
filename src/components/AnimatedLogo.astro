@@ -1,0 +1,24 @@
+---
+interface Props {
+  class?: string;
+  alt?: string;
+  size?: number;
+}
+const {
+  class: className = 'h-40 w-40 md:h-48 md:w-48',
+  alt = '',
+  size = 312,
+} = Astro.props;
+---
+<picture class="inline-block shrink-0">
+  <source srcset="/logo.png" media="(prefers-reduced-motion: reduce)" />
+  <img
+    src="/logo-animated.gif"
+    alt={alt}
+    width={size}
+    height={size}
+    loading="lazy"
+    decoding="async"
+    class={className}
+  />
+</picture>

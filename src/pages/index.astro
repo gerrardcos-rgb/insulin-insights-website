@@ -4,6 +4,7 @@ import Hero from '@/components/Hero.astro';
 import Steps from '@/components/Steps.astro';
 import FeeTable from '@/components/FeeTable.astro';
 import CTAStrip from '@/components/CTAStrip.astro';
+import AnimatedLogo from '@/components/AnimatedLogo.astro';
 import { SERVICES } from '@/data/services';
 import { SITE } from '@/data/site';
 import { LOCATIONS } from '@/data/locations';
@@ -232,7 +233,10 @@ const website = {
   <section class="band bg-mint">
     <div class="container-page grid gap-10 lg:grid-cols-[1fr,1.35fr] lg:gap-20">
       <div>
-        <h2 class="h2">About Sharon</h2>
+        <div class="flex items-center gap-5">
+          <AnimatedLogo alt="Animated Insulin Insights logo" class="h-24 w-24 md:h-28 md:w-28" />
+          <h2 class="h2">About Sharon</h2>
+        </div>
         <ul class="mt-6 space-y-2 text-lg font-bold">
           <li>Credentialled Diabetes Educator, CDE {SITE.cdeNumber}</li>
           <li>ADEA full member</li>

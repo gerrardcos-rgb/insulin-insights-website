@@ -1,6 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import PageHead from '@/components/PageHead.astro';
+import AnimatedLogo from '@/components/AnimatedLogo.astro';
 import CTAStrip from '@/components/CTAStrip.astro';
 import { SITE } from '@/data/site';
 import { beadStyle } from '@/data/beads';
@@ -23,29 +23,43 @@ const person = {
   description="Meet Sharon Chand — Credentialled Diabetes Nurse Educator (CDE #28735, ADEA) with experience at Alfred Health, Mercy Women's and Monash Health. Consulting in Mordialloc, Keysborough and Clayton, Melbourne."
   jsonLd={person}
 >
-  <PageHead title="Sharon Chand, diabetes educator in Melbourne">
-    <p>
-      {SITE.clinician.role} ·
-      <a href={SITE.adeaProfileUrl} target="_blank" rel="noopener">CDE #{SITE.cdeNumber} (ADEA)</a>
-    </p>
-  </PageHead>
+  <section class="bg-sky pb-14 pt-10 md:pb-[72px] md:pt-14">
+    <div class="container-page grid items-center gap-8 lg:grid-cols-[1.35fr,auto] lg:gap-16">
+      <div>
+        <h1 class="h1 max-w-4xl">Sharon Chand, diabetes educator in Melbourne</h1>
+        <div class="mt-5 max-w-prose space-y-3 text-lg md:text-xl md:leading-relaxed">
+          <p>
+            {SITE.clinician.role} ·
+            <a href={SITE.adeaProfileUrl} target="_blank" rel="noopener">CDE #{SITE.cdeNumber} (ADEA)</a>
+          </p>
+        </div>
+      </div>
+      <div class="flex justify-center lg:justify-end">
+        <AnimatedLogo alt="Animated Insulin Insights logo" class="h-36 w-36 md:h-44 md:w-44" />
+      </div>
+    </div>
+  </section>
 
   <section class="band">
     <div class="container-page grid items-start gap-12 lg:grid-cols-[1fr,1.35fr] lg:gap-20">
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-1 lg:gap-6">
-        <img
-          src="/sharon-1-compressed.jpg"
-          alt="Sharon Chand smiling, wearing a navy shirt with white spots"
-          width="1200" height="1110"
-          class="panel aspect-[4/5] w-full object-cover lg:aspect-[5/5]"
-        />
-        <img
-          src="/sharon-2-compressed.jpg"
-          alt="Portrait of Sharon Chand with long dark hair"
-          width="1080" height="1200"
-          loading="lazy"
-          class="panel aspect-[4/5] w-full object-cover lg:aspect-[5/5]"
-        />
+        <div class="panel aspect-[4/5] w-full overflow-hidden lg:aspect-[5/5]">
+          <img
+            src="/sharon-1-compressed.jpg"
+            alt="Sharon Chand smiling, wearing a navy shirt with white spots"
+            width="1200" height="1110"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div class="panel aspect-[4/5] w-full overflow-hidden lg:aspect-[5/5]">
+          <img
+            src="/sharon-2-compressed.jpg"
+            alt="Portrait of Sharon Chand wearing glasses"
+            width="1607" height="2000"
+            loading="lazy"
+            class="h-full w-full scale-[1.12] object-cover object-center"
+          />
+        </div>
       </div>
       <div>
         <p class="max-w-prose text-lg md:text-xl md:leading-relaxed">{SITE.clinician.bio}</p>

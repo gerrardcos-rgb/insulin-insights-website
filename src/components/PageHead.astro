@@ -1,0 +1,12 @@
+---
+interface Props { title: string; narrow?: boolean; }
+const { title, narrow = false } = Astro.props;
+---
+<section class="bg-sky pb-14 pt-10 md:pb-[72px] md:pt-14">
+  <div class="container-page">
+    <div class:list={[narrow && 'mx-auto max-w-3xl']}>
+      <h1 class="h1 max-w-4xl">{title}</h1>
+      <div class="mt-5 max-w-prose space-y-3 text-lg md:text-xl md:leading-relaxed"><slot /></div>
+    </div>
+  </div>
+</section>

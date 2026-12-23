@@ -1,0 +1,60 @@
+---
+import '@/styles/global.css';
+import { SEO } from 'astro-seo';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { SITE } from '@/data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, any> | Record<string, any>[];
+}
+
+const {
+  title,
+  description = 'Melbourne Diabetes Educator — Sharon Chand, Credentialled Diabetes Nurse Educator (CDE #28735, ADEA). Personalised care across Mordialloc & Keysborough for type 1, type 2, pre-diabetes, gestational diabetes, CGM and insulin pump therapy.',
+  image = '/sharon-1.jpg',
+  canonical,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — Melbourne Diabetes Educator | Sharon Chand, CDE`;
+const url = canonical ?? new URL(Astro.url.pathname, SITE.url).toString();
+const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#C9EFFA" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <SEO
+      title={fullTitle}
+      description={description}
+      canonical={url}
+      noindex={noindex}
+      openGraph={{
+        basic: { title: fullTitle, type: 'website', image: new URL(image, SITE.url).toString(), url },
+        optional: { siteName: SITE.name, locale: 'en_AU' },
+      }}
+      twitter={{ card: 'summary_large_image' }}
+    />
+    {ldArray.map((ld) => (
+      <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    ))}
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:bg-white focus:px-4 focus:py-2 focus:z-50 focus:rounded-lg">Skip to content</a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

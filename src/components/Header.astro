@@ -1,0 +1,44 @@
+---
+import { NAV } from '@/data/nav';
+import { SITE } from '@/data/site';
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
+---
+<header class="sticky top-0 z-40 bg-sky text-ink">
+  <div class="container-page flex items-center justify-between gap-4 py-3.5">
+    <a href="/" class="flex items-center gap-2.5 text-ink no-underline">
+      <img src="/logo-160.png" alt="" width="44" height="44" class="mix-blend-multiply" />
+      <span class="whitespace-nowrap text-xl font-bold leading-tight">{SITE.name}</span>
+    </a>
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-5 whitespace-nowrap text-base xl:gap-7">
+        {NAV.map(item => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['text-ink hover:underline', path === item.href ? 'font-bold underline decoration-[3px]' : 'no-underline']}
+              aria-current={path === item.href ? 'page' : undefined}
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a href={SITE.phoneHref} class="btn-primary whitespace-nowrap px-5 py-2.5 text-base">
+      <span>Call<span class="hidden sm:inline lg:hidden xl:inline">&nbsp;{SITE.phone}</span><span class="hidden lg:inline xl:hidden"> to book</span></span>
+    </a>
+  </div>
+  <details class="border-t-2 border-ink/10 lg:hidden">
+    <summary class="container-page cursor-pointer select-none py-2.5 text-base font-bold">Menu</summary>
+    <ul class="container-page grid pb-4 text-base">
+      {NAV.map(item => (
+        <li>
+          <a
+            href={item.href}
+            class:list={['block py-2.5 text-ink no-underline', path === item.href && 'font-bold']}
+            aria-current={path === item.href ? 'page' : undefined}
+          >{item.label}</a>
+        </li>
+      ))}
+      <li><a href={SITE.phoneHref} class="block py-2.5 font-bold">Call {SITE.phone} to book</a></li>
+    </ul>
+  </details>
+</header>

@@ -1,0 +1,142 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import CTAStrip from '@/components/CTAStrip.astro';
+import { SITE } from '@/data/site';
+import { FEES } from '@/data/fees';
+import { beadStyle } from '@/data/beads';
+
+const faqs = [
+  {
+    q: 'Do I need a referral to see a diabetes educator in Melbourne?',
+    a: `No referral is required to book with Sharon. You are welcome to self-refer at any time. However, a referral from your GP under a GP chronic condition management plan (GPCCMP) may entitle you to a Medicare rebate on your appointment fees. Speak to your GP about whether a plan is appropriate for you.`,
+  },
+  {
+    q: 'What is a Credentialled Diabetes Educator (CDE)?',
+    a: `A Credentialled Diabetes Educator is a health professional — in Sharon's case, a registered nurse — who has completed postgraduate training in diabetes education and been credentialled by the Australian Diabetes Educators Association (ADEA). CDEs are recognised by Medicare Australia and the NDSS as qualified to provide structured diabetes self-management education. Sharon holds CDE number ${SITE.cdeNumber}.`,
+  },
+  {
+    q: 'How much does a diabetes educator cost in Australia?',
+    a: `A complimentary 15-minute introduction is available at no cost to see if Sharon is the right fit for you. Paid consultations start from $${FEES.initial.amount} for an initial appointment and from $${FEES.review.amount} for a review. If your GP has set up a chronic condition management plan, you may be eligible for a Medicare rebate that reduces your out-of-pocket cost. NDSS-registered patients may also access subsidised consumables through their appointment. Contact us to discuss your individual circumstances.`,
+    aHtml: `A complimentary 15-minute introduction is available at no cost to see if Sharon is the right fit for you. Paid consultations start from $${FEES.initial.amount} for an initial appointment and from $${FEES.review.amount} for a review. See our full <a href="/locations">fee table on the Locations page</a>. If your GP has set up a chronic condition management plan, you may be eligible for a Medicare rebate that reduces your out-of-pocket cost.`,
+  },
+  {
+    q: 'Can I get a Medicare rebate for diabetes education?',
+    a: `Yes — if your GP has referred you under a GP chronic condition management plan (GPCCMP), you may be eligible for a Medicare rebate for up to five allied health visits per calendar year. If you already had a GP management plan or team care arrangement before 1 July 2025, you can keep using it until 30 June 2027. Sharon is a registered Medicare provider. Bring your referral to your first appointment and we will process the rebate at time of service.`,
+  },
+  {
+    q: 'Where are the Insulin Insights clinics located?',
+    a: `Sharon consults at two Melbourne south-east locations: Beachside Exercise Physiology, Unit 4/270 Lower Dandenong Road, Mordialloc VIC 3195 (Mondays); and Keysborough Superclinic, Parkmore Shopping Centre, Keysborough VIC 3173 (Saturdays, bi-monthly). Telehealth is also available for patients anywhere in Australia.`,
+    aHtml: `Sharon consults at two Melbourne south-east locations: Beachside Exercise Physiology, Unit 4/270 Lower Dandenong Road, Mordialloc VIC 3195 (Mondays); and Keysborough Superclinic, Parkmore Shopping Centre, Keysborough VIC 3173 (Saturdays, bi-monthly). View maps and full details on the <a href="/locations">Locations page</a>. Telehealth is also available for patients anywhere in Australia.`,
+  },
+  {
+    q: 'Does Sharon see patients with gestational diabetes?',
+    a: `Yes. Sharon provides specialist gestational diabetes education and pre-conception care for women with diabetes planning a pregnancy. This includes blood glucose monitoring technique, dietary guidance, insulin instruction if required, and coordination with your obstetric team. Telehealth appointments are available for convenience during pregnancy.`,
+    aHtml: `Yes. Sharon provides specialist <a href="/services#pregnancy-planning">gestational diabetes and pregnancy planning education</a> for women with diabetes planning a pregnancy. This includes blood glucose monitoring technique, dietary guidance, insulin instruction if required, and coordination with your obstetric team. Telehealth appointments are available for convenience during pregnancy.`,
+  },
+  {
+    q: 'What diabetes technologies does Sharon support — CGM and insulin pumps?',
+    a: `Sharon provides training and ongoing support for all major continuous glucose monitoring (CGM) systems and insulin pump platforms. This includes sensor application, data interpretation, integration with insulin therapy, insulin pump commencement and upgrades, and troubleshooting. She also assists with NDSS CGM registration.`,
+    aHtml: `Sharon provides training and ongoing support for all major continuous glucose monitoring (CGM) systems and insulin pump platforms — see our <a href="/services#continuous-glucose-monitoring">CGM setup service</a> and <a href="/services#insulin-pump-therapy">insulin pump therapy</a>. This includes sensor application, data interpretation, integration with insulin therapy, insulin pump commencement and upgrades, and troubleshooting. She also assists with NDSS CGM registration.`,
+  },
+  {
+    q: 'Does Sharon offer telehealth diabetes education?',
+    a: `Yes. Secure video telehealth appointments are available for patients across Australia — particularly suited to patients in regional Victoria, those with limited mobility, follow-up reviews, or carers supporting a family member. Call ${SITE.phone} or send a message through our contact form to arrange a telehealth session.`,
+  },
+  {
+    q: 'Can Sharon help with NDSS registration?',
+    a: `Yes. Sharon can assist with National Diabetes Services Scheme (NDSS) registration, which provides subsidised access to diabetes consumables including blood glucose test strips, insulin pump consumables, and CGM sensors. Registration is available at your consultation.`,
+  },
+  {
+    q: 'Does Sharon see children or adolescents with diabetes?',
+    a: `Insulin Insights consultations are designed for adults (18 years and over). For paediatric diabetes education, we recommend contacting your child's paediatric endocrinology team.`,
+  },
+  {
+    q: 'How do I book an appointment?',
+    a: `Call Sharon directly on ${SITE.phone} to book — online booking is temporarily unavailable. You can also send a message through our contact form and we will call you back. If you have a care plan referral from your GP, bring it to your first appointment.`,
+    aHtml: `Call Sharon directly on <a href="tel:${SITE.phone.replace(/\s/g,'')}">${SITE.phone}</a> to book — online booking is temporarily unavailable. You can also <a href="/contact">send a message through our contact form</a> and we will call you back. If you have a care plan referral from your GP, bring it to your first appointment.`,
+  },
+  {
+    q: 'What should I bring to my first diabetes education appointment?',
+    a: `Please bring: your blood glucose meter and/or CGM device, any insulin pens or pump equipment, a list of your current medications, any recent HbA1c or blood test results, your care plan referral letter (if applicable), and your Medicare card. If you have a food diary or glucose log, bring that too — it helps Sharon tailor the session to you.`,
+  },
+];
+
+// Strip HTML tags so the schema text matches what the user sees rendered.
+// Google FAQPage policy requires acceptedAnswer.text to match the visible
+// answer; without this we serve f.a (a different prose) to crawlers while
+// users see f.aHtml. Risks loss of FAQ rich-result eligibility.
+const stripTags = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, '')      // drop tags
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(f => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.aHtml ? stripTags(f.aHtml) : f.a,
+    },
+  })),
+};
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: 'FAQ', item: `${SITE.url}/faq` },
+  ],
+};
+---
+<Base
+  title="Diabetes Educator FAQ — Referrals, Costs, Medicare & Locations Melbourne"
+  description="Frequently asked questions about seeing a diabetes educator in Melbourne — referrals, Medicare rebates, costs, CGM support, gestational diabetes, telehealth, and booking."
+  jsonLd={[faqSchema, breadcrumb]}
+>
+  <PageHead title="Common questions" narrow>
+    <p>
+      Questions about visiting a Credentialled Diabetes Educator in Melbourne: referrals,
+      Medicare rebates, what to expect, and how to book with Sharon Chand.
+    </p>
+  </PageHead>
+
+  <section class="band">
+    <div class="container-page">
+      <div class="mx-auto max-w-3xl">
+        {faqs.map((faq, i) => (
+          <details class="group border-b-2 border-line" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 [&::-webkit-details-marker]:hidden">
+              <h2 class="text-xl md:text-2xl">{faq.q}</h2>
+              <span aria-hidden="true" class="grid h-10 w-10 shrink-0 place-items-center rounded-full border-4 border-ink bg-[var(--bead)]" style={beadStyle(i)}>
+                <svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path class="group-open:hidden" d="M6 1v10" /><path d="M1 6h10" /></svg>
+              </span>
+            </summary>
+            {faq.aHtml
+              ? <p class="max-w-prose pb-7" set:html={faq.aHtml} />
+              : <p class="max-w-prose pb-7">{faq.a}</p>}
+          </details>
+        ))}
+
+        <h2 class="mt-14 text-3xl">Still have a question?</h2>
+        <p class="mt-2">Sharon and the team are happy to help. Send a message or call directly.</p>
+        <div class="mt-6 flex flex-wrap gap-3.5">
+          <a href="/contact" class="btn-primary">Send a message</a>
+          <a href={SITE.phoneHref} class="btn-ghost">Call {SITE.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTAStrip />
+</Base>

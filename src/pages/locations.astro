@@ -1,0 +1,95 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import LocationCard from '@/components/LocationCard.astro';
+import FeeTable from '@/components/FeeTable.astro';
+import CTAStrip from '@/components/CTAStrip.astro';
+import { LOCATIONS } from '@/data/locations';
+import { SITE } from '@/data/site';
+
+const localBusinessSchema = LOCATIONS.map((l, i) => ({
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  '@id': `${SITE.url}/locations#${l.id}`,
+  name: l.name,
+  description: `Diabetes education clinic in ${l.suburb}, Melbourne. Sharon Chand, Credentialled Diabetes Nurse Educator (CDE #${SITE.cdeNumber}).`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: l.address.split(',')[0].trim(),
+    addressLocality: l.suburb,
+    addressRegion: 'VIC',
+    postalCode: l.postcode,
+    addressCountry: 'AU',
+  },
+  telephone: l.phone,
+  geo: { '@type': 'GeoCoordinates', latitude: l.geo.lat, longitude: l.geo.lng },
+  url: `${SITE.url}/locations`,
+  parentOrganization: { '@id': `${SITE.url}/#business` },
+}));
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: 'Locations & Fees', item: `${SITE.url}/locations` },
+  ],
+};
+---
+<Base
+  title="Diabetes Educator Clinics — Mordialloc & Keysborough Melbourne | Fees"
+  description="Sharon Chand consults at Beachside Exercise Physiology, Mordialloc (Mondays) and Keysborough Superclinic (Saturdays). Fees from $90. Medicare rebates available. Telehealth Australia-wide."
+  jsonLd={[...localBusinessSchema, breadcrumb]}
+>
+  <PageHead title="Clinic locations and fees">
+    <p>
+      Sharon consults as a diabetes educator across two Melbourne south-east clinics, Mordialloc and
+      Keysborough, with telehealth across Australia. View the full range of
+      <a href="/services">diabetes education services</a> or
+      <a href={SITE.phoneHref}>call {SITE.phone} to book</a>.
+    </p>
+  </PageHead>
+
+  <section class="band">
+    <div class="container-page grid gap-8 md:grid-cols-2">
+      {LOCATIONS.map(l => <LocationCard location={l} />)}
+    </div>
+  </section>
+
+  <section class="band bg-blush">
+    <div class="container-page grid gap-10 lg:grid-cols-[1fr,1.35fr] lg:gap-20">
+      <div>
+        <h2 class="h2">Fees</h2>
+        <p class="mt-4 text-lg md:text-xl">
+          Transparent pricing. Rebates applied where eligible. See our
+          <a href="/faq">FAQ on Medicare rebates and referrals</a>.
+        </p>
+      </div>
+      <FeeTable />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container-page grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <h2 class="h2">Telehealth</h2>
+        <p class="mt-4 max-w-prose">
+          Secure video consultations are available for patients anywhere in Australia. Ideal for
+          regional clients, follow-up reviews, and carers supporting a loved one or unable to attend in person.
+        </p>
+      </div>
+      <div>
+        <h2 class="h2">Areas served</h2>
+        <p class="mt-4 max-w-prose">
+          Patients travel to our clinics from across Melbourne's south-east corridor and the Dandenong region.
+          We see patients from Mordialloc, Keysborough, Cheltenham, Mentone, Parkdale, Chelsea,
+          Edithvale, Aspendale, Carrum, Patterson Lakes, Braeside, Dingley Village, Springvale,
+          Dandenong, Noble Park, Mulgrave, Bentleigh East, Moorabbin, Heatherton, Clayton, Frankston,
+          and surrounding suburbs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTAStrip />
+</Base>

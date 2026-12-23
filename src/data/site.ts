@@ -1,0 +1,25 @@
+export const SITE = {
+  name: 'Insulin Insights',
+  business: 'Insulin Insights Group',
+  tagline: 'Personalised diabetes education in Melbourne, across the lifespan.',
+  taglineShort: 'Melbourne Diabetes Educator — personalised care, across the lifespan.',
+  serviceArea: 'Melbourne, Victoria',
+  url: 'https://insulininsights.com.au',
+  email: 'info@insulininsightsgroup.com',
+  phone: '0403 746 862',
+  phoneHref: 'tel:0403746862',
+  abn: '99 290 057 095',
+  cdeNumber: '28735',
+  adeaProfileUrl: 'https://portal.adea.com.au/CDEDetails?ContactKey=f86e7c91-4bb1-408e-a145-7997eeef075f&Ordinal=2401',
+  clinician: {
+    name: 'Sharon Chand',
+    title: 'Ms.',
+    role: 'Credentialled Diabetes Nurse Educator',
+    quals: 'Grad Cert Diabetes Ed. (Deakin), BN (ACU), CDE — ADEA',
+    bio: "Sharon empowers patients with personalised diabetes education across the lifespan — compassionate, culturally sensitive care. She brings extensive experience across Alfred Health, Mercy Women's Hospital, and Monash Health, and supports newly diagnosed patients through complex cases including insulin pump therapy, steroid-induced diabetes, CFRD, MODY, and pancreatic insufficiency. Her practice incorporates continuous glucose monitoring technology and develops personalised care plans addressing physical, psychological, and social needs.",
+    memberships: [
+      'Full Member — Australian Diabetes Educators Association (ADEA)',
+      'Member — Australian Nursing & Midwifery Federation (ANMF Victoria)',
+    ],
+  },
+} as const;

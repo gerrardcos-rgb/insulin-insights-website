@@ -1,0 +1,33 @@
+---
+import { SITE } from '@/data/site';
+---
+<section class="bg-sky pb-16 pt-8 md:pb-[84px] md:pt-14">
+  <div class="container-page grid items-center gap-12 lg:grid-cols-[1.35fr,1fr] lg:gap-16">
+    <div>
+      <h1 class="h1">Understand your diabetes, day by day</h1>
+      <p class="mt-6 max-w-[36em] text-lg md:text-xl md:leading-relaxed">
+        Personalised diabetes education in Melbourne, across the lifespan, in clinic or by telehealth.
+        Free 15&#8209;minute introduction. No referral needed.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3.5">
+        <a href={SITE.phoneHref} class="btn-primary">Call {SITE.phone} to book</a>
+        <a href="/services" class="btn-ghost">See all services</a>
+      </div>
+    </div>
+    <div class="panel max-w-lg overflow-hidden lg:max-w-none">
+      <img
+        src="/sharon-1-compressed.jpg"
+        alt="Sharon Chand, Credentialled Diabetes Nurse Educator"
+        width="1200" height="1110"
+        fetchpriority="high"
+        class="aspect-[16/9] w-full object-cover object-[50%_14%]"
+      />
+      <div class="px-6 py-5">
+        <p class="text-2xl font-extrabold leading-tight tracking-tight">{SITE.clinician.name}</p>
+        <p class="mt-1 text-[17px] leading-relaxed">
+          {SITE.clinician.role}<br />CDE {SITE.cdeNumber} · ADEA full member
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

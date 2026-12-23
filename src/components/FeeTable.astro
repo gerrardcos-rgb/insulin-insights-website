@@ -1,0 +1,26 @@
+---
+import { FEE_LIST, REBATE_NOTE, formatFee } from '@/data/fees';
+---
+<div>
+  <table class="w-full">
+    <caption class="sr-only">Consultation fees in Australian dollars</caption>
+    <thead class="sr-only">
+      <tr><th scope="col">Consultation</th><th scope="col">Fee (AUD)</th></tr>
+    </thead>
+    <tbody>
+      {FEE_LIST.map(f => (
+        <tr class="border-b-2 border-ink/15">
+          <th scope="row" class="py-4 pr-4 text-left text-xl font-bold leading-snug">
+            {f.label}
+            {f.duration && <span class="block text-base font-normal text-ink-muted">{f.duration}</span>}
+          </th>
+          <td class="py-4 text-right text-4xl font-extrabold tracking-tight">{formatFee(f)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="mt-5">
+    {REBATE_NOTE} Bring your referral to your first appointment, or email it ahead.
+    <a href="/faq">Questions about rebates</a>
+  </p>
+</div>

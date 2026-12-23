@@ -1,0 +1,86 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import CTAStrip from '@/components/CTAStrip.astro';
+import { SITE } from '@/data/site';
+import { beadStyle } from '@/data/beads';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.clinician.name,
+  jobTitle: SITE.clinician.role,
+  hasCredential: [
+    `CDE ${SITE.cdeNumber} — ADEA`,
+    'Grad Cert Diabetes Education (Deakin)',
+    'BN (ACU)',
+  ],
+  worksFor: { '@type': 'Organization', name: SITE.business, url: SITE.url },
+};
+---
+<Base
+  title="About Sharon Chand — Melbourne Diabetes Nurse Educator, CDE #28735"
+  description="Meet Sharon Chand — Credentialled Diabetes Nurse Educator (CDE #28735, ADEA) with experience at Alfred Health, Mercy Women's and Monash Health. Consulting in Mordialloc and Keysborough, Melbourne."
+  jsonLd={person}
+>
+  <PageHead title="Sharon Chand, diabetes educator in Melbourne">
+    <p>
+      {SITE.clinician.role} ·
+      <a href={SITE.adeaProfileUrl} target="_blank" rel="noopener">CDE #{SITE.cdeNumber} (ADEA)</a>
+    </p>
+  </PageHead>
+
+  <section class="band">
+    <div class="container-page grid items-start gap-12 lg:grid-cols-[1fr,1.35fr] lg:gap-20">
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-1 lg:gap-6">
+        <img
+          src="/sharon-1-compressed.jpg"
+          alt="Sharon Chand smiling, wearing a navy shirt with white spots"
+          width="1200" height="1110"
+          class="panel aspect-[4/5] w-full object-cover lg:aspect-[5/5]"
+        />
+        <img
+          src="/sharon-2-compressed.jpg"
+          alt="Portrait of Sharon Chand with long dark hair"
+          width="1080" height="1200"
+          loading="lazy"
+          class="panel aspect-[4/5] w-full object-cover lg:aspect-[5/5]"
+        />
+      </div>
+      <div>
+        <p class="max-w-prose text-lg md:text-xl md:leading-relaxed">{SITE.clinician.bio}</p>
+        <p class="mt-5 max-w-prose">
+          Sharon consults across our <a href="/locations">Mordialloc and Keysborough clinics</a>
+          with telehealth available Australia-wide. Explore the full range of
+          <a href="/services">diabetes education services</a> or
+          <a href={SITE.phoneHref}>call {SITE.phone} to book</a>.
+        </p>
+
+        <h2 class="mt-12 text-3xl">Qualifications</h2>
+        <p class="mt-3">{SITE.clinician.quals}</p>
+
+        <h2 class="mt-10 text-3xl">Memberships</h2>
+        <ul class="mt-3 space-y-2">
+          {SITE.clinician.memberships.map((m, i) => (
+            <li class="flex gap-3"><span aria-hidden="true" class="mt-1.5 h-4 w-4 shrink-0 rounded-full border-[3px] border-ink bg-[var(--bead)]" style={beadStyle(i)} />{m}</li>
+          ))}
+        </ul>
+
+        <h2 class="mt-10 text-3xl">Experience</h2>
+        <ul class="mt-3 space-y-2">
+          {['Alfred Health', "Mercy Women's Hospital", 'Monash Health'].map((e, i) => (
+            <li class="flex gap-3"><span aria-hidden="true" class="mt-1.5 h-4 w-4 shrink-0 rounded-full border-[3px] border-ink bg-[var(--bead)]" style={beadStyle(i + 2)} />{e}</li>
+          ))}
+        </ul>
+
+        <p class="mt-10 font-bold">CDE {SITE.cdeNumber} · ABN {SITE.abn}</p>
+        <p class="mt-2">
+          Verify Sharon's CDE credential on the
+          <a href={SITE.adeaProfileUrl} target="_blank" rel="noopener">ADEA member profile</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTAStrip />
+</Base>

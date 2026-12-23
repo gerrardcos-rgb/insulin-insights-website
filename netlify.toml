@@ -1,0 +1,32 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Skip the build when nothing has changed since the
+  # last build. Netlify treats exit code 0 as "ignore this build". `.` matches
+  # the entire repository.
+  # CACHED_COMMIT_REF equals COMMIT_REF when there is no build cache (for
+  # example after a CLI deploy), so always build in that case. Without this
+  # check the diff is empty and the build is wrongly cancelled.
+  ignore = "test \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[edge_functions]]
+  function = "geo-block"
+  path = "/*"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' https://maps.googleapis.com; font-src 'self' data:; frame-src https://*.cliniko.com https://www.google.com https://maps.google.com; connect-src 'self' https://*.cliniko.com https://maps.googleapis.com; form-action 'self' https://*.netlify.com; base-uri 'self'; frame-ancestors 'none';"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,0 +1,22 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import { SITE } from '@/data/site';
+---
+<Base
+  title="Message sent"
+  description="Thanks for contacting Insulin Insights."
+  noindex
+>
+  <PageHead title="Thanks, your message has been sent">
+    <p>
+      Sharon will reply within two business days. If you need to book or it's time-sensitive,
+      please call <a href={SITE.phoneHref}>{SITE.phone}</a>. For urgent medical concerns contact
+      your GP or call 000.
+    </p>
+    <div class="flex flex-wrap gap-3.5 pt-4 text-lg">
+      <a href="/" class="btn-primary">Back to home</a>
+      <a href="/services" class="btn-ghost">Explore services</a>
+    </div>
+  </PageHead>
+</Base>

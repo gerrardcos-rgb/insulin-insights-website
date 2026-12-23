@@ -1,0 +1,48 @@
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white text-ink font-sans text-[17px] leading-relaxed md:text-lg md:leading-relaxed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-extrabold leading-[1.1] tracking-[-0.02em];
+    text-wrap: balance;
+  }
+  a {
+    @apply text-link underline underline-offset-4;
+  }
+  a:hover { @apply decoration-2; }
+  :focus-visible {
+    outline: 3px solid #4c2fb3;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-10; }
+  .band { @apply py-16 md:py-[88px]; }
+  .h1 { @apply text-[40px] sm:text-5xl lg:text-[62px]; }
+  .h2 { @apply text-[32px] md:text-[44px]; }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-[10px] px-6 py-3.5 font-bold no-underline transition-colors;
+  }
+  .btn-primary { @apply btn bg-ink text-white hover:bg-link; }
+  .btn-ghost { @apply btn border-[3px] border-ink bg-white px-[21px] py-[11px] text-ink hover:bg-sky; }
+  .btn-sun { @apply btn bg-sun text-ink hover:bg-white; }
+  .panel { @apply rounded-3xl border-4 border-ink bg-white; }
+  .row { @apply border-b-2 border-line py-5; }
+
+  /* Bead from the logo. Set the colour with style="--bead: #..." */
+  .bead {
+    @apply shrink-0 rounded-full border-4 border-ink;
+    background: radial-gradient(circle at 32% 28%, #fff 0 11%, transparent 12%), var(--bead);
+  }
+}

@@ -1,0 +1,56 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import CTAStrip from '@/components/CTAStrip.astro';
+import { beadStyle } from '@/data/beads';
+---
+<Base title="Mobile App" description="The Insulin Insights app — track glucose, learn, and book appointments. Launching soon on iOS and Android.">
+  <PageHead title="Diabetes care that travels with you">
+    <p>
+      The Insulin Insights app brings tracking, education, and appointments together in one
+      trustworthy place. Launching on iOS and Android soon.
+    </p>
+    <p class="flex flex-wrap gap-x-8 gap-y-1 pt-2 font-bold">
+      <span>App Store: coming soon</span>
+      <span>Google Play: coming soon</span>
+    </p>
+  </PageHead>
+
+  <section class="band">
+    <div class="container-page grid gap-10 md:grid-cols-3">
+      {[
+        { t: 'Track', d: 'Glucose, meals, insulin and activity, all in one private timeline.' },
+        { t: 'Learn', d: 'Evidence-based modules, short videos, and quizzes you can fit into any day.' },
+        { t: 'Connect', d: 'Message Sharon and keep your appointments organised, all in one place.' },
+      ].map((f, i) => (
+        <div class="flex gap-5 md:block">
+          <span aria-hidden="true" class="bead block h-14 w-14" style={beadStyle(i)} />
+          <div class="md:mt-5">
+            <h2 class="text-3xl">{f.t}</h2>
+            <p class="mt-2">{f.d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="band bg-ink">
+    <div class="container-page grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
+      {['Glucose tracking', 'Appointments', 'Messages', 'Progress and badges', 'Learning modules'].map((name, i) => (
+        <img
+          src={`/app/screen-${i + 1}.webp`}
+          alt={`Insulin Insights app: ${name.toLowerCase()} screen`}
+          width="480" height="1067"
+          loading="lazy"
+          class="h-auto w-full rounded-3xl"
+        />
+      ))}
+    </div>
+  </section>
+
+  <CTAStrip
+    title="Want early access?"
+    body="Send us a message and we'll let you know the moment the app goes live."
+    primary={{ href: '/contact', label: 'Send a message' }}
+  />
+</Base>

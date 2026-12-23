@@ -1,0 +1,60 @@
+---
+// Netlify Forms — static HTML detected at build time.
+---
+<form
+  name="contact"
+  method="POST"
+  data-netlify="true"
+  data-netlify-honeypot="bot-field"
+  action="/contact-thanks"
+  class="grid gap-6"
+>
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="hidden"><label>Leave blank: <input name="bot-field" /></label></p>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <label class="block">
+      <span class="font-bold">Your name</span>
+      <input required name="name" type="text" autocomplete="name"
+        class="mt-1.5 w-full rounded-[10px] border-2 border-ink bg-white px-4 py-3" />
+    </label>
+    <label class="block">
+      <span class="font-bold">Email</span>
+      <input required name="email" type="email" autocomplete="email"
+        class="mt-1.5 w-full rounded-[10px] border-2 border-ink bg-white px-4 py-3" />
+    </label>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <label class="block">
+      <span class="font-bold">Phone (optional)</span>
+      <input name="phone" type="tel" autocomplete="tel"
+        class="mt-1.5 w-full rounded-[10px] border-2 border-ink bg-white px-4 py-3" />
+    </label>
+    <label class="block">
+      <span class="font-bold">Referral type</span>
+      <select name="referral"
+        class="mt-1.5 w-full rounded-[10px] border-2 border-ink bg-white px-4 py-3">
+        <option>Self-referred</option>
+        <option>GP referral (care plan)</option>
+        <option>Specialist referral</option>
+        <option>Hospital referral</option>
+        <option>Other</option>
+      </select>
+    </label>
+  </div>
+
+  <label class="block">
+    <span class="font-bold">How can we help?</span>
+    <textarea required name="message" rows="5"
+      class="mt-1.5 w-full rounded-[10px] border-2 border-ink bg-white px-4 py-3"></textarea>
+  </label>
+
+  <p class="text-base text-ink-muted">
+    Please don't include sensitive medical information in this form. We'll reply by email to arrange a confidential consultation.
+  </p>
+
+  <div>
+    <button type="submit" class="btn-primary text-xl">Send enquiry</button>
+  </div>
+</form>

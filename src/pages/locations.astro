@@ -47,10 +47,24 @@ const breadcrumb = {
     <p>
       Sharon consults as a diabetes educator across four Melbourne south-east clinics in Mordialloc,
       Keysborough and Clayton, with telehealth across Australia. View the full range of
-      <a href="/services">diabetes education services</a> or
-      <a href={SITE.phoneHref}>call {SITE.phone} to book</a>.
+      <a href="/services">diabetes education services</a>.
     </p>
   </PageHead>
+
+  <section class="bg-mint py-7 md:py-9" aria-label="How to book an appointment">
+    <div class="container-page">
+      <div class="max-w-3xl space-y-2 text-lg md:text-xl">
+        <p class="font-bold">
+          Please contact the clinics directly to book an appointment using the phone number or email below.
+        </p>
+        <p>
+          For Monash House (Clayton), please call on
+          <a class="font-bold" href={SITE.phoneHref}>{SITE.phone}</a> or email
+          <a class="break-words font-bold" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
 
   <section class="band">
     <div class="container-page grid gap-8 md:grid-cols-2">

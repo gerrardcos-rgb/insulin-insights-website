@@ -30,6 +30,10 @@ import { LOCATIONS } from '@/data/locations';
         </div>
         <div>
           <h2 class="text-2xl">Clinics</h2>
+          <p class="mt-2">
+            You will need to contact the clinics directly for appointments (for Monash House Clayton
+            or telehealth, call Sharon on <a class="font-bold" href={SITE.phoneHref}>{SITE.phone}</a>).
+          </p>
           {LOCATIONS.map(l => (
             <p class="mt-3">
               <b>{l.suburb}</b>{l.note ? ` (${l.note})` : ''}, {l.availability}<br />

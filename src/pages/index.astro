@@ -184,6 +184,16 @@ const website = {
       </div>
       <div>
         <h2 class="h2 mb-4">Clinics and telehealth</h2>
+        <div class="mb-5 rounded-2xl border-2 border-ink bg-mint p-4 text-base md:text-lg space-y-1.5">
+          <p class="font-bold">
+            Please contact the clinics directly to book an appointment using the phone number or email below.
+          </p>
+          <p>
+            For Monash House (Clayton), please call on
+            <a class="font-bold" href={SITE.phoneHref}>{SITE.phone}</a> or email
+            <a class="break-words font-bold" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+          </p>
+        </div>
         <ul>
           {LOCATIONS.map(l => (
             <li class="row grid gap-x-6 gap-y-2 sm:grid-cols-[1fr,1.5fr]">

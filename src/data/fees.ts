@@ -2,10 +2,9 @@ export type Fee = { label: string; amount: number; duration?: string };
 
 export const FEES = {
   intro: { label: 'Introduction call', amount: 0, duration: '15 min' },
-  initial: { label: 'Initial new patient and gestational diabetes initial education', amount: 170, duration: '45 min' },
+  initial: { label: 'Initial new patient and gestational diabetes initial education', amount: 170, duration: '60 min' },
   extended: { label: 'Extended review and gestational diabetes insulin education', amount: 155 },
-  review: { label: 'Review and gestational diabetes review', amount: 90, duration: '20 min' },
-  gdmPackage: { label: 'GDM package', amount: 300 },
+  review: { label: 'Review and gestational diabetes review', amount: 90, duration: '30 min' },
   pumpPackage: { label: 'Insulin pump package', amount: 480 },
 } satisfies Record<string, Fee>;
 
